@@ -1,0 +1,53 @@
+/**
+* Name: NewModel
+* Based on the internal empty template. 
+* Author: maohieng
+* Tags: 
+*/
+
+
+model People
+
+/* Insert your model definition here */
+
+global {
+	int number_of_people <- 2000 min: 10;
+	
+	float similarity_rate_wanted <- 0.4;
+	
+	float neighbours_distance <- 5.0;
+	
+	init {
+		create people number: number_of_people;
+	}
+}
+
+species people {
+	
+	rgb color;
+	
+	float similarity_rate;
+	
+	list<people> neighbors update: people at_distance neighbours_distance;
+	
+	init {
+		color <- flip(0.5)? #blue : #red;
+	}
+	
+	aspect default {
+		draw triangle(1.0) color: color border: #black;
+		draw 
+	}
+	
+	reflex move {
+		location <- any_location_in(world);
+	}
+}
+
+experiment runSim {
+	output {
+		display displayPeople type: 2d {
+			species people;
+		}
+	}
+}

@@ -1,0 +1,28 @@
+/**
+* Name: Evacuation3
+* Based on the internal empty template. 
+* Author: maohieng
+* Tags: 
+*/
+
+
+model Evacuation3
+
+import "Evacuation3.gaml"
+
+
+/* Insert your model definition here */
+
+
+
+experiment vr parent: exp {
+	output {
+		display ui type: 2d {
+			species building;
+			species road;
+			species hazard;
+			species inhabitant; 
+			species evacuation_point;
+		}
+	}
+}

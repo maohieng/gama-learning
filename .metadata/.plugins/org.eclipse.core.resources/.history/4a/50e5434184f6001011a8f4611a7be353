@@ -1,0 +1,15 @@
+/**
+* Name: Evacuation3
+* Based on the internal empty template. 
+* Author: maohieng
+* Tags: 
+*/
+
+
+model EvacuationUnity
+
+/* Insert your model definition here */
+
+species unity_linker parent: abstract_unity_linker {
+	
+}
