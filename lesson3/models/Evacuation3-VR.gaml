@@ -17,7 +17,7 @@ species unity_linker parent: abstract_unity_linker {
 	list<point> init_locations <- define_init_locations();
 
 	list<point> define_init_locations {
-		return [{50.0,60.0,0.0},{60.0,60.0,0.0}];
+		return [{200.0,400.0,2.0},{250.0,400.0,2.0}];
 	}
 
 
@@ -35,7 +35,7 @@ species unity_linker parent: abstract_unity_linker {
 
 
 		unity_aspect Player0_aspect <- geometry_aspect(1.0,rgb (255, 38, 0, 255),precision);
-		up_Player0 <- geometry_properties("Player0","",Player0_aspect,#no_interaction,false);
+		up_Player0 <- geometry_properties("Player0","player0",Player0_aspect,#no_interaction,false);
 		unity_properties << up_Player0;
 
 
@@ -49,23 +49,23 @@ species unity_linker parent: abstract_unity_linker {
 		unity_properties << up_road;
 
 
-		unity_aspect hazard_aspect <- geometry_aspect(5.0,rgb (254, 251, 0, 255),precision);
+		unity_aspect hazard_aspect <- geometry_aspect(2.5,rgb (55, 116, 235, 255),precision);
 		up_hazard <- geometry_properties("hazard","",hazard_aspect,#no_interaction,false);
 		unity_properties << up_hazard;
 
 
 		unity_aspect Player1_aspect <- geometry_aspect(1.0,rgb (147, 32, 146, 255),precision);
-		up_Player1 <- geometry_properties("Player1","",Player1_aspect,#no_interaction,false);
+		up_Player1 <- geometry_properties("Player1","player1",Player1_aspect,#no_interaction,false);
 		unity_properties << up_Player1;
 
 
-		unity_aspect building_aspect <- geometry_aspect(10.0,#gray,precision);
+		unity_aspect building_aspect <- geometry_aspect(5,#gray,precision);
 		up_building <- geometry_properties("building","",building_aspect,new_geometry_interaction(true, false,false,[]),false);
 		unity_properties << up_building;
 
 
-		unity_aspect inhabitant_aspect <- prefab_aspect("Prefabs/Visual Prefabs/City/Vehicles/Car",30.0,1.1,-1.0,-90.0,precision);
-		up_inhabitant <- geometry_properties("inhabitant","",inhabitant_aspect,new_geometry_interaction(true, false,false,[]),false);
+		unity_aspect inhabitant_aspect <- prefab_aspect("Prefabs/Visual Prefabs/Character/Boy",5.0,1.1,-1.0,-90.0,precision);
+		up_inhabitant <- geometry_properties("inhabitant","inhabitant",inhabitant_aspect,#grabable,false);
 		unity_properties << up_inhabitant;
 
 
@@ -73,6 +73,19 @@ species unity_linker parent: abstract_unity_linker {
 	reflex send_geometries {
 		do add_geometries_to_send(hazard,up_hazard);
 		do add_geometries_to_send(inhabitant,up_inhabitant);
+	}
+	
+	map<string, inhabitant> inhabitants <- inhabitant as_map (each.name :: each);
+	
+	action remove_vehicle(string id) {
+		write "Removing inhabitant: "+id;
+		inhabitant person <- inhabitants[id];
+		if (person != nil) {
+			write "Kill this "+person;
+			ask person {
+				do die;
+			}
+		}
 	}
 }
 

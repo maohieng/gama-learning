@@ -4,6 +4,9 @@
 	<section name="java.lang.Class">
 		<item key="replaceBarOpen" value="false"/>
 		<list key="findhistory">
+			<item value="tag"/>
+			<item value="write"/>
+			<item value="prefab"/>
 			<item value="receive_message"/>
 			<item value="current_edge"/>
 			<item value="ask"/>

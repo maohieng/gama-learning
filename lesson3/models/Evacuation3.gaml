@@ -71,6 +71,13 @@ global {
 		create crisis_manager;
 	}
 	
+	
+	//Reflex to update the speed of the roads according to the weights
+	reflex update_road_speed {
+//		road_weights <- road as_map (each::(each.shape.perimeter / each.speed_coeff * (each.blocked ? 100000.0 : 1.0)));
+		road_network <- road_network with_weights road_weights;
+	}
+	
 	reflex stop_sim when: empty(inhabitant) {
 		do pause;
 	}
@@ -119,7 +126,7 @@ species inhabitant skills: [moving] {
 			do evacuate_people;
 		}
 		
-		write ""+self+": I'm safe.";
+//		write ""+self+": I'm safe.";
 		
 		do die;
 	}
@@ -164,6 +171,7 @@ species building {
 
 species road {
 	
+//	bool blocked <- false;
 	int numb_user;
 	int capacity <- int(shape.perimeter * 8);
 	
@@ -180,6 +188,7 @@ species road {
 	
 	aspect default {
 		draw shape width:4#m-(3*speed_coeff)#m color: rgb(int(55+200*numb_user/shape.perimeter), 0, 0);
+//		draw (shape +5) color:blocked ? #red: #white;
 	}
 	
 }
@@ -258,7 +267,7 @@ experiment exp parent: base {
 	output {
 		display ui type: 2d {
 			species building;
-			species road;
+			species road refresh:true;
 			species hazard;
 			species inhabitant; 
 			species evacuation_point;

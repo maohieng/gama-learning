@@ -1,8 +1,8 @@
 {
 "type": "json_settings",
-"name": "Evacuation3_model_VR",
+"name": "Evacuation3_model_VR_model_VR",
 "splashscreen": "./models/snapshots/snapshot.png",
-"model_file_path": "./models/Evacuation3-VR.gaml",
+"model_file_path": "./models/Evacuation3-VR-VR.gaml",
 "experiment_name": "vr_xp",
 "minimal_players": "1",
 "maximal_players": "2",
